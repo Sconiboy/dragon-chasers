@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Home, Printer } from "lucide-react";
+import { Download, Home, Printer, Package, Layers } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
 import { toast } from "sonner";
 
-type PackageType = "blister-5" | "rip-2";
+type PackageFormat = "bottle-5" | "mylar-1" | "mylar-2";
 type DesignVariation = "luxe" | "mystic" | "imperial" | "dark";
 
 interface DesignConfig {
@@ -17,6 +17,10 @@ interface DesignConfig {
   backgroundColor: string;
   accentColor: string;
   textColor: string;
+  bottleImage: string;
+  mylar1Image: string;
+  mylar2Image: string;
+  productLineup: string;
 }
 
 const designs: DesignConfig[] = [
@@ -27,7 +31,11 @@ const designs: DesignConfig[] = [
     dragonAsset: "/assets/dragon_luxe_red_gold.png",
     backgroundColor: "from-red-950 via-black to-red-900",
     accentColor: "text-amber-400",
-    textColor: "text-amber-100"
+    textColor: "text-amber-100",
+    bottleImage: "/bottles/bottle_luxe_5tablet.png",
+    mylar1Image: "/mylar_packs/mylar_luxe_1count.png",
+    mylar2Image: "/mylar_packs/mylar_luxe_2count.png",
+    productLineup: "/product_shots/product_lineup_luxe.png"
   },
   {
     id: "mystic",
@@ -36,7 +44,11 @@ const designs: DesignConfig[] = [
     dragonAsset: "/assets/dragon_black_gold.png",
     backgroundColor: "from-black via-gray-900 to-black",
     accentColor: "text-yellow-400",
-    textColor: "text-gray-100"
+    textColor: "text-gray-100",
+    bottleImage: "/bottles/bottle_mystic_5tablet.png",
+    mylar1Image: "/mylar_packs/mylar_mystic_1count.png",
+    mylar2Image: "/mylar_packs/mylar_mystic_2count.png",
+    productLineup: "/product_shots/product_lineup_mystic.png"
   },
   {
     id: "imperial",
@@ -45,7 +57,11 @@ const designs: DesignConfig[] = [
     dragonAsset: "/assets/dragon_vintage_sepia.png",
     backgroundColor: "from-amber-100 via-yellow-50 to-amber-100",
     accentColor: "text-red-700",
-    textColor: "text-amber-900"
+    textColor: "text-amber-900",
+    bottleImage: "/bottles/bottle_imperial_5tablet.png",
+    mylar1Image: "/mylar_packs/mylar_imperial_1count.png",
+    mylar2Image: "/mylar_packs/mylar_imperial_2count.png",
+    productLineup: "/product_shots/product_lineup_imperial.png"
   },
   {
     id: "dark",
@@ -54,22 +70,40 @@ const designs: DesignConfig[] = [
     dragonAsset: "/assets/dragon_purple_silver.png",
     backgroundColor: "from-purple-950 via-black to-purple-900",
     accentColor: "text-purple-300",
-    textColor: "text-purple-100"
+    textColor: "text-purple-100",
+    bottleImage: "/bottles/bottle_dark_5tablet.png",
+    mylar1Image: "/mylar_packs/mylar_dark_1count.png",
+    mylar2Image: "/mylar_packs/mylar_dark_2count.png",
+    productLineup: "/product_shots/product_lineup_dark.png"
   }
 ];
 
+const formatLabels = {
+  "bottle-5": "Tube Bottle (5 Tablets)",
+  "mylar-1": "Mylar Pack (1 Tablet)",
+  "mylar-2": "Mylar Pack (2 Tablets)"
+};
+
 export default function DesignViewer() {
   const [selectedDesign, setSelectedDesign] = useState<DesignVariation>("luxe");
-  const [packageType, setPackageType] = useState<PackageType>("blister-5");
+  const [packageFormat, setPackageFormat] = useState<PackageFormat>("bottle-5");
 
   const currentDesign = designs.find(d => d.id === selectedDesign) || designs[0];
 
   const handleDownload = (format: string) => {
-    toast.success(`Downloading ${currentDesign.name} - ${packageType === "blister-5" ? "5-Tablet Pack" : "2-Tablet Rip Pack"} as ${format}`);
+    toast.success(`Downloading ${currentDesign.name} - ${formatLabels[packageFormat]} as ${format}`);
   };
 
   const handlePrintPreview = () => {
-    toast.info("Opening print preview with die lines and bleed marks");
+    toast.info("Opening print preview with die lines and specifications");
+  };
+
+  const getCurrentImage = () => {
+    switch (packageFormat) {
+      case "bottle-5": return currentDesign.bottleImage;
+      case "mylar-1": return currentDesign.mylar1Image;
+      case "mylar-2": return currentDesign.mylar2Image;
+    }
   };
 
   return (
@@ -131,26 +165,46 @@ export default function DesignViewer() {
                 <h2 className="text-xl font-semibold text-amber-400">Package Format</h2>
                 <div className="space-y-3">
                   <button
-                    onClick={() => setPackageType("blister-5")}
+                    onClick={() => setPackageFormat("bottle-5")}
                     className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
-                      packageType === "blister-5"
+                      packageFormat === "bottle-5"
                         ? "border-amber-500 bg-amber-950/30"
                         : "border-gray-700 hover:border-gray-600 bg-gray-800/30"
                     }`}
                   >
-                    <div className="font-semibold text-white">5-Tablet Blister Pack</div>
-                    <div className="text-sm text-gray-400">Standard retail packaging</div>
+                    <div className="flex items-center gap-2 font-semibold text-white mb-1">
+                      <Package className="w-4 h-4" />
+                      Tube Bottle (5 Tablets)
+                    </div>
+                    <div className="text-sm text-gray-400">Premium retail packaging</div>
                   </button>
                   <button
-                    onClick={() => setPackageType("rip-2")}
+                    onClick={() => setPackageFormat("mylar-1")}
                     className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
-                      packageType === "rip-2"
+                      packageFormat === "mylar-1"
                         ? "border-amber-500 bg-amber-950/30"
                         : "border-gray-700 hover:border-gray-600 bg-gray-800/30"
                     }`}
                   >
-                    <div className="font-semibold text-white">2-Tablet Rip Pack</div>
-                    <div className="text-sm text-gray-400">Single-use convenience pack</div>
+                    <div className="flex items-center gap-2 font-semibold text-white mb-1">
+                      <Layers className="w-4 h-4" />
+                      Mylar Pack (1 Tablet)
+                    </div>
+                    <div className="text-sm text-gray-400">Single-serve convenience</div>
+                  </button>
+                  <button
+                    onClick={() => setPackageFormat("mylar-2")}
+                    className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
+                      packageFormat === "mylar-2"
+                        ? "border-amber-500 bg-amber-950/30"
+                        : "border-gray-700 hover:border-gray-600 bg-gray-800/30"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 font-semibold text-white mb-1">
+                      <Layers className="w-4 h-4" />
+                      Mylar Pack (2 Tablets)
+                    </div>
+                    <div className="text-sm text-gray-400">Travel/trial pack</div>
                   </button>
                 </div>
               </CardContent>
@@ -194,142 +248,94 @@ export default function DesignViewer() {
                   <div>
                     <h2 className="text-3xl font-bold text-white mb-2">{currentDesign.name}</h2>
                     <p className="text-gray-400">{currentDesign.description}</p>
+                    <p className="text-sm text-amber-400 mt-2">Format: {formatLabels[packageFormat]}</p>
                   </div>
 
-                  <Tabs defaultValue="front" className="w-full">
+                  <Tabs defaultValue="product" className="w-full">
                     <TabsList className="grid w-full grid-cols-3 bg-gray-800">
-                      <TabsTrigger value="front">Front View</TabsTrigger>
-                      <TabsTrigger value="back">Back View</TabsTrigger>
-                      <TabsTrigger value="dieline">Die Lines</TabsTrigger>
+                      <TabsTrigger value="product">Product Shot</TabsTrigger>
+                      <TabsTrigger value="lineup">Full Lineup</TabsTrigger>
+                      <TabsTrigger value="specs">Specifications</TabsTrigger>
                     </TabsList>
 
-                    <TabsContent value="front" className="mt-6">
-                      <div className={`relative aspect-[4/3] rounded-lg bg-gradient-to-br ${currentDesign.backgroundColor} p-8 flex items-center justify-center overflow-hidden`}>
-                        {/* Decorative border */}
-                        <div className="absolute inset-4 border-2 border-current opacity-20 rounded-lg"
-                          style={{ borderImage: "url(/assets/ornamental_border_gold.png) 30 round" }}
-                        ></div>
-                        
-                        {/* Dragon centerpiece */}
-                        <div className="relative z-10 flex flex-col items-center space-y-6">
-                          <img 
-                            src={currentDesign.dragonAsset} 
-                            alt={currentDesign.name}
-                            className="w-64 h-64 object-contain drop-shadow-2xl"
-                          />
-                          <div className="text-center space-y-2">
-                            <h3 className={`text-4xl font-bold tracking-widest ${currentDesign.accentColor}`}>
-                              DRAGON CHASERS
-                            </h3>
-                            <p className={`text-sm tracking-wider ${currentDesign.textColor}`}>
-                              {packageType === "blister-5" ? "5 TABLETS" : "2 TABLETS"}
-                            </p>
-                            <p className={`text-xs ${currentDesign.textColor} opacity-70`}>
-                              PROPRIETARY ALKALOID BLEND
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Background texture overlay */}
-                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                          <img src="/assets/cloud_pattern_gold.png" alt="" className="w-full h-full object-cover" />
-                        </div>
+                    <TabsContent value="product" className="mt-6">
+                      <div className="relative aspect-[3/4] rounded-lg bg-gradient-to-br from-gray-900 to-black p-8 flex items-center justify-center overflow-hidden">
+                        <img 
+                          src={getCurrentImage()} 
+                          alt={`${currentDesign.name} - ${formatLabels[packageFormat]}`}
+                          className="max-w-full max-h-full object-contain drop-shadow-2xl"
+                        />
                       </div>
                     </TabsContent>
 
-                    <TabsContent value="back" className="mt-6">
-                      <div className={`relative aspect-[4/3] rounded-lg bg-gradient-to-br ${currentDesign.backgroundColor} p-8 overflow-hidden`}>
-                        <div className={`relative z-10 space-y-4 ${currentDesign.textColor}`}>
-                          <h4 className={`text-2xl font-bold ${currentDesign.accentColor}`}>Product Information</h4>
-                          <div className="space-y-2 text-sm">
-                            <p><strong>Ingredients:</strong> Proprietary alkaloid blend</p>
-                            <p><strong>Contains:</strong> No Kratom</p>
-                            <p><strong>Serving Size:</strong> 1 tablet</p>
-                            <p><strong>Servings per Package:</strong> {packageType === "blister-5" ? "5" : "2"}</p>
-                          </div>
-                          <div className="pt-4 space-y-2 text-xs opacity-70">
-                            <p><strong>Directions:</strong> Take as directed by healthcare professional.</p>
-                            <p><strong>Warning:</strong> Keep out of reach of children. Consult physician before use if pregnant or nursing.</p>
-                            <p><strong>Storage:</strong> Store in cool, dry place away from direct sunlight.</p>
-                          </div>
-                          <div className="pt-6 border-t border-current/20">
-                            <p className="text-xs">Manufactured for Dragon Chasers LLC</p>
-                            <p className="text-xs">www.dragonchasers.com</p>
-                          </div>
-                        </div>
-                        <div className="absolute bottom-4 right-4 opacity-20">
-                          <img src="/assets/cloud_pattern_gold.png" alt="" className="w-32 h-32 object-contain" />
-                        </div>
-                      </div>
-                    </TabsContent>
-
-                    <TabsContent value="dieline" className="mt-6">
-                      <div className="relative aspect-[4/3] rounded-lg bg-white p-8 flex items-center justify-center">
-                        <svg viewBox="0 0 800 600" className="w-full h-full">
-                          {/* Die line visualization */}
-                          {packageType === "blister-5" ? (
-                            <>
-                              {/* 5-tablet blister pack outline */}
-                              <rect x="50" y="50" width="700" height="500" fill="none" stroke="#FF0000" strokeWidth="2" strokeDasharray="5,5" />
-                              <text x="400" y="30" textAnchor="middle" fill="#FF0000" fontSize="14">BLEED LINE (3mm)</text>
-                              
-                              <rect x="80" y="80" width="640" height="440" fill="none" stroke="#0000FF" strokeWidth="2" />
-                              <text x="400" y="540" textAnchor="middle" fill="#0000FF" fontSize="14">CUT LINE</text>
-                              
-                              {/* Fold lines */}
-                              <line x1="400" y1="80" x2="400" y2="520" stroke="#00FF00" strokeWidth="1" strokeDasharray="10,5" />
-                              <text x="410" y="300" fill="#00FF00" fontSize="12">FOLD</text>
-                              
-                              {/* Blister cavities */}
-                              {[0, 1, 2, 3, 4].map((i) => (
-                                <circle 
-                                  key={i}
-                                  cx={180 + i * 110} 
-                                  cy={300} 
-                                  r={40} 
-                                  fill="none" 
-                                  stroke="#666666" 
-                                  strokeWidth="1"
-                                />
-                              ))}
-                              
-                              <text x="400" y="580" textAnchor="middle" fill="#333" fontSize="16" fontWeight="bold">
-                                5-TABLET BLISTER PACK DIE LINE
-                              </text>
-                            </>
-                          ) : (
-                            <>
-                              {/* 2-tablet rip pack outline */}
-                              <rect x="200" y="100" width="400" height="400" fill="none" stroke="#FF0000" strokeWidth="2" strokeDasharray="5,5" />
-                              <text x="400" y="85" textAnchor="middle" fill="#FF0000" fontSize="14">BLEED LINE (3mm)</text>
-                              
-                              <rect x="230" y="130" width="340" height="340" fill="none" stroke="#0000FF" strokeWidth="2" />
-                              <text x="400" y="490" textAnchor="middle" fill="#0000FF" fontSize="14">CUT LINE</text>
-                              
-                              {/* Perforation line */}
-                              <line x1="400" y1="130" x2="400" y2="470" stroke="#FF00FF" strokeWidth="1" strokeDasharray="3,3" />
-                              <text x="410" y="300" fill="#FF00FF" fontSize="12">PERFORATION</text>
-                              
-                              {/* Blister cavities */}
-                              <circle cx={320} cy={300} r={50} fill="none" stroke="#666666" strokeWidth="1" />
-                              <circle cx={480} cy={300} r={50} fill="none" stroke="#666666" strokeWidth="1" />
-                              
-                              <text x="400" y="550" textAnchor="middle" fill="#333" fontSize="16" fontWeight="bold">
-                                2-TABLET RIP PACK DIE LINE
-                              </text>
-                            </>
-                          )}
-                        </svg>
+                    <TabsContent value="lineup" className="mt-6">
+                      <div className="relative aspect-[16/9] rounded-lg bg-gradient-to-br from-gray-900 to-black p-8 flex items-center justify-center overflow-hidden">
+                        <img 
+                          src={currentDesign.productLineup} 
+                          alt={`${currentDesign.name} - Complete Product Lineup`}
+                          className="w-full h-full object-contain drop-shadow-2xl"
+                        />
                       </div>
                       <div className="mt-4 p-4 bg-gray-800 rounded-lg">
-                        <h4 className="font-semibold text-amber-400 mb-2">Die Line Specifications</h4>
-                        <ul className="text-sm text-gray-300 space-y-1">
-                          <li><span className="text-red-500">■</span> Red dashed line: Bleed area (3mm)</li>
-                          <li><span className="text-blue-500">■</span> Blue solid line: Cut line</li>
-                          <li><span className="text-green-500">■</span> Green dashed line: Fold line</li>
-                          {packageType === "rip-2" && <li><span className="text-purple-500">■</span> Purple dotted line: Perforation</li>}
-                          <li><span className="text-gray-500">■</span> Gray circles: Blister cavity positions</li>
-                        </ul>
+                        <h4 className="font-semibold text-amber-400 mb-2">Complete Product Family</h4>
+                        <p className="text-sm text-gray-300">
+                          All three package formats shown together: 5-tablet tube bottle, single-count mylar pack, and 2-count mylar tear pack.
+                        </p>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="specs" className="mt-6">
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <h4 className="font-semibold text-amber-400 mb-3">Package Specifications</h4>
+                          {packageFormat === "bottle-5" && (
+                            <div className="space-y-2 text-sm text-gray-300">
+                              <p><strong>Format:</strong> Tube-style bottle</p>
+                              <p><strong>Capacity:</strong> 5 tablets</p>
+                              <p><strong>Material:</strong> HDPE or PET plastic</p>
+                              <p><strong>Diameter:</strong> Optimized to tablet size (~25-30mm)</p>
+                              <p><strong>Height:</strong> Approximately 100-120mm</p>
+                              <p><strong>Label:</strong> Full-wrap with metallic foil stamping</p>
+                              <p><strong>Cap:</strong> Screw cap or snap cap</p>
+                            </div>
+                          )}
+                          {packageFormat === "mylar-1" && (
+                            <div className="space-y-2 text-sm text-gray-300">
+                              <p><strong>Format:</strong> Flat mylar tear pack</p>
+                              <p><strong>Capacity:</strong> 1 tablet</p>
+                              <p><strong>Finished Size:</strong> 60mm × 90mm</p>
+                              <p><strong>With Bleed:</strong> 66mm × 96mm</p>
+                              <p><strong>Material:</strong> Metallized PET/PE laminate</p>
+                              <p><strong>Thickness:</strong> 100-120 microns</p>
+                              <p><strong>Seal:</strong> Three-side heat seal, 5mm seal area</p>
+                              <p><strong>Features:</strong> Tear notch, metallic foil finish</p>
+                            </div>
+                          )}
+                          {packageFormat === "mylar-2" && (
+                            <div className="space-y-2 text-sm text-gray-300">
+                              <p><strong>Format:</strong> Flat mylar tear pack</p>
+                              <p><strong>Capacity:</strong> 2 tablets</p>
+                              <p><strong>Finished Size:</strong> 80mm × 120mm</p>
+                              <p><strong>With Bleed:</strong> 86mm × 126mm</p>
+                              <p><strong>Material:</strong> Metallized PET/PE laminate</p>
+                              <p><strong>Thickness:</strong> 100-120 microns</p>
+                              <p><strong>Seal:</strong> Three-side heat seal, 5mm seal area</p>
+                              <p><strong>Features:</strong> Tear notch, metallic foil finish</p>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <h4 className="font-semibold text-amber-400 mb-3">Print Specifications</h4>
+                          <div className="space-y-2 text-sm text-gray-300">
+                            <p><strong>Color Mode:</strong> CMYK + Spot Colors (Pantone)</p>
+                            <p><strong>Resolution:</strong> 300 DPI minimum</p>
+                            <p><strong>Bleed:</strong> 3mm on all sides</p>
+                            <p><strong>File Format:</strong> PDF/X-4 or Adobe Illustrator (.ai)</p>
+                            <p><strong>Fonts:</strong> All outlined/converted to paths</p>
+                            <p><strong>Special Finishes:</strong> Metallic foil stamping, spot UV</p>
+                          </div>
+                        </div>
                       </div>
                     </TabsContent>
                   </Tabs>
@@ -348,8 +354,8 @@ export default function DesignViewer() {
                       <div className="text-xs text-gray-400">Bleed</div>
                     </div>
                     <div className="text-center">
-                      <div className={`text-lg font-bold ${currentDesign.accentColor}`}>Vector</div>
-                      <div className="text-xs text-gray-400">Format</div>
+                      <div className={`text-lg font-bold ${currentDesign.accentColor}`}>Foil</div>
+                      <div className="text-xs text-gray-400">Finish</div>
                     </div>
                   </div>
                 </div>

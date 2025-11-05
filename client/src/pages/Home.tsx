@@ -38,7 +38,7 @@ export default function Home() {
             <div>Design Variations</div>
           </div>
           <div className="space-y-1">
-            <div className="text-2xl font-bold text-amber-400">2</div>
+            <div className="text-2xl font-bold text-amber-400">3</div>
             <div>Package Formats</div>
           </div>
           <div className="space-y-1">
