@@ -18,3 +18,14 @@
 - [x] Generate product photography for mylar tear packs
 - [x] Create die lines for mylar packaging
 - [x] Update interactive viewer with new formats
+
+## Website Transformation to Product Marketing
+
+- [x] Rewrite homepage with product marketing copy (legal alternative, experiential benefits)
+- [x] Create product experience descriptions (warmth, relaxation, opium-like feelings)
+- [x] Add "Legal in All 50 States" messaging prominently
+- [x] Create wholesale inquiry contact form
+- [x] Create general contact/inquiry form
+- [x] Remove all design/packaging references from user-facing content
+- [x] Create product selection/shop page
+- [x] Add compelling calls-to-action throughout
