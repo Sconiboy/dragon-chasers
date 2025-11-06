@@ -29,3 +29,9 @@
 - [x] Remove all design/packaging references from user-facing content
 - [x] Create product selection/shop page
 - [x] Add compelling calls-to-action throughout
+
+## Deployment
+
+- [ ] Push code to GitHub repository
+- [ ] Deploy to Cloudflare Pages
+- [ ] Verify deployment and provide live URLs
